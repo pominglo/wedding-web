@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>寶明 & 姿婷 婚禮邀請</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Noto+Serif+TC:wght@300;400&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Hero with photo ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+      padding: 0 1.5rem;
+    }
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      background: url('images/photo1.png') center center / cover no-repeat;
+      transform: scale(1.04);
+      transition: transform 8s ease;
+    }
+    .hero-photo.loaded { transform: scale(1); }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(44,62,53,0.15) 0%,
+        rgba(44,62,53,0.35) 40%,
+        rgba(44,62,53,0.55) 75%,
+        rgba(44,62,53,0.72) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      animation: fadeUp 1.2s ease both;
+      margin-top: 270px;
+    }
+    .hero .eyebrow   { color: var(--gold-lt); }
+    .hero .names     { color: #fff; text-shadow: 0 2px 20px rgba(0,0,0,0.25); }
+    .hero .ampersand { color: var(--gold-lt); }
+    .hero .date-display { color: rgba(255,255,255,0.75); }
+    .hero .tagline   { color: rgba(255,255,255,0.65); }
+    .hero .hero-btn  {
+      border-color: rgba(255,255,255,0.6);
+      color: #fff;
+    }
+    .hero .hero-btn:hover {
+      background: rgba(255,255,255,0.15);
+      border-color: #fff;
+    }
+    /* scroll hint */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.6;
+    }
+    .scroll-hint span {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .scroll-arrow {
+      width: 20px; height: 20px;
+      border-right: 1px solid #fff;
+      border-bottom: 1px solid #fff;
+      transform: rotate(45deg);
+      animation: bounce 1.8s ease infinite;
+    }
+    @keyframes bounce { 0%,100%{transform:rotate(45deg) translateY(0)} 50%{transform:rotate(45deg) translateY(5px)} }
+
+    /* ── Floral dividers (lighter on photo bg) ── */
+    .floral-top, .floral-bottom {
+      position: absolute; left: 0; right: 0;
+      pointer-events: none; z-index: 1;
+    }
+    .floral-top { top: 0; }
+    .floral-bottom { bottom: 60px; }
+    .floral-top svg, .floral-bottom svg { width: 100%; max-height: 220px; }
+
+    /* ── Photo + Details side layout ── */
+    .details-with-photo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      max-width: 1000px;
+      margin: 3rem auto 0;
+      box-shadow: 0 20px 60px rgba(44,62,53,0.1);
+    }
+    .details-photo-side {
+      overflow: hidden;
+    }
+    .details-photo-side img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.97) saturate(1.05);
+    }
+    .details-info-side {
+      background: var(--green);
+      color: var(--ivory);
+      padding: 3.5rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .details-info-side .section-eyebrow { color: var(--gold-lt); }
+    .details-info-side .section-title   { color: #fff; margin-bottom: 2.5rem; }
+    .detail-row {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+      margin-bottom: 0;
+      padding: 1.4rem 0;
+      border-bottom: 1px solid rgba(201,169,110,0.15);
+    }
+    .detail-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .detail-row:first-of-type { padding-top: 0; }
+    .detail-row-icon {
+      flex-shrink: 0;
+      width: 40px; height: 40px;
+      border: 1px solid rgba(201,169,110,0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .detail-row-text { flex: 1; }
+    .detail-row-text h4 {
+      font-family: var(--ff-body);
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-lt);
+      margin-bottom: 0.2rem;
+    }
+    .detail-row-text p {
+      font-size: 0.93rem;
+      color: rgba(250,247,242,0.88);
+      line-height: 1.5;
+      margin: 0;
+    }
+    .detail-row-sub {
+      font-size: 0.76rem !important;
+      color: rgba(250,247,242,0.4) !important;
+      margin-top: 0.15rem !important;
+    }
+    .detail-row-text a {
+      display: inline-block;
+      margin-top: 0.45rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--gold-lt);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(201,169,110,0.3);
+    }
+    .detail-row-text a:hover { border-bottom-color: var(--gold-lt); }
+
+    @media (max-width: 700px) {
+      .details-with-photo { grid-template-columns: 1fr; }
+      .details-photo-side { height: 280px; }
+    }
+
+    /* ── Gallery Section ── */
+    .gallery-section {
+      background: var(--ivory-dk);
+      padding: 6rem 1.5rem 5rem;
+      text-align: center;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 10px;
+      max-width: 900px;
+      margin: 3rem auto 0;
+    }
+    .gallery-item {
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+    .gallery-item::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(44,62,53,0);
+      transition: background 0.3s;
+    }
+    .gallery-item:hover::after { background: rgba(44,62,53,0.12); }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.04); }
+
+    /* big item spans 2 rows */
+    .gallery-item--tall {
+      grid-row: span 2;
+    }
+    .gallery-item { height: 240px; }
+    .gallery-item--tall { height: 490px; }
+    .gallery-item--wide {
+      grid-column: span 2;
+      height: 240px;
+    }
+
+    @media (max-width: 640px) {
+      .gallery-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+      .gallery-item { height: 160px; }
+      .gallery-item--tall { height: 326px; }
+      .gallery-item--wide { height: 160px; }
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0;
+      background: rgba(20,15,12,0.92);
+      z-index: 999;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .lightbox.open { opacity: 1; pointer-events: all; }
+    .lightbox img {
+      max-width: 90vw; max-height: 88vh;
+      object-fit: contain;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    }
+    .lightbox-close {
+      position: absolute; top: 1.5rem; right: 2rem;
+      color: rgba(255,255,255,0.7);
+      font-size: 2rem; cursor: pointer; line-height: 1;
+      background: none; border: none;
+    }
+    .lightbox-close:hover { color: #fff; }
+    .lightbox-prev, .lightbox-next {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      color: #fff; font-size: 1.5rem; width: 50px; height: 50px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .lightbox-prev:hover, .lightbox-next:hover { background: rgba(255,255,255,0.2); }
+    .lightbox-prev { left: 1.5rem; }
+    .lightbox-next { right: 1.5rem; }
+
+    /* ── Quote with photo bg ── */
+    .quote-section {
+      position: relative;
+      padding: 0;
+      min-height: 420px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      text-align: center;
+    }
+    .quote-photo-bg {
+      position: absolute; inset: 0;
+      background: url('images/photo2.jpg') center 30% / cover no-repeat;
+    }
+    .quote-photo-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(44,62,53,0.78) 0%, rgba(44,62,53,0.6) 100%);
+    }
+    .quote-inner {
+      position: relative; z-index: 1;
+      padding: 5rem 2rem;
+    }
+    blockquote p {
+      color: rgba(255,255,255,0.92);
+    }
+    .quote-mark { color: rgba(201,169,110,0.5); }
+    
+    #f-count::-webkit-outer-spin-button,
+    #f-count::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    #f-count {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Petal overlay -->
+  <div class="petal-container" id="petalContainer"></div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <button class="lightbox-prev" onclick="lightboxNav(-1)">‹</button>
+    <img id="lightboxImg" src="" alt="" />
+    <button class="lightbox-next" onclick="lightboxNav(1)">›</button>
+  </div>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <div class="hero-photo" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+
+    <!-- <div class="floral-top">
+      <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+        <g opacity="0.55">
+          <ellipse cx="60" cy="160" rx="38" ry="18" fill="#c2d8b8" transform="rotate(-35,60,160)"/>
+          <ellipse cx="110" cy="130" rx="32" ry="15" fill="#d4e6cc" transform="rotate(-20,110,130)"/>
+          <ellipse cx="155" cy="108" rx="28" ry="13" fill="#c2d8b8" transform="rotate(-10,155,108)"/>
+          <ellipse cx="35" cy="190" rx="30" ry="14" fill="#b0c9a8" transform="rotate(-50,35,190)"/>
+          <circle cx="170" cy="92" r="14" fill="#f0d6cc" opacity="0.9"/>
+          <circle cx="170" cy="92" r="7" fill="#c9a96e" opacity="0.8"/>
+          <circle cx="50" cy="145" r="11" fill="#f5e6e0" opacity="0.85"/>
+          <circle cx="50" cy="145" r="5" fill="#c9a96e" opacity="0.75"/>
+          <path d="M 10 220 Q 90 160 180 85" stroke="#a8c5a0" stroke-width="2.5" fill="none" opacity="0.6"/>
+        </g>
+        <g opacity="0.55" transform="translate(900,0) scale(-1,1)">
+          <ellipse cx="60" cy="160" rx="38" ry="18" fill="#c2d8b8" transform="rotate(-35,60,160)"/>
+          <ellipse cx="110" cy="130" rx="32" ry="15" fill="#d4e6cc" transform="rotate(-20,110,130)"/>
+          <ellipse cx="155" cy="108" rx="28" ry="13" fill="#c2d8b8" transform="rotate(-10,155,108)"/>
+          <ellipse cx="35" cy="190" rx="30" ry="14" fill="#b0c9a8" transform="rotate(-50,35,190)"/>
+          <circle cx="170" cy="92" r="14" fill="#f0d6cc" opacity="0.9"/>
+          <circle cx="170" cy="92" r="7" fill="#c9a96e" opacity="0.8"/>
+          <circle cx="50" cy="145" r="11" fill="#f5e6e0" opacity="0.85"/>
+          <circle cx="50" cy="145" r="5" fill="#c9a96e" opacity="0.75"/>
+          <path d="M 10 220 Q 90 160 180 85" stroke="#a8c5a0" stroke-width="2.5" fill="none" opacity="0.6"/>
+        </g>
+        <path d="M 370 220 Q 450 50 530 220" stroke="rgba(201,169,110,0.35)" stroke-width="1.2" fill="none"/>
+        <circle cx="450" cy="42" r="5" fill="rgba(201,169,110,0.45)"/>
+      </svg>
+    </div> -->
+
+    <div class="hero-content" id="heroContent">
+      <p class="eyebrow">We're Getting Married</p>
+      <h1 class="names">
+        <span class="name-cn">寶明</span>
+        <span class="ampersand">&</span>
+        <span class="name-cn">姿婷</span>
+      </h1>
+      <p class="date-display">2026 · 11 · 7</p>
+      <p class="tagline">誠摯邀請您，與我們共享這美好時刻</p>
+      <a href="#rsvp" class="hero-btn">敬覆邀請 →</a>
+    </div>
+
+    <div class="scroll-hint">
+      <span>scroll</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ═══ DETAILS + PHOTO ═══ -->
+  <section class="details-section">
+    <div class="divider-ornament">
+      <span class="line"></span>
+      <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2 L13.5 8.5 L20 7 L15.5 12 L20 17 L13.5 15.5 L12 22 L10.5 15.5 L4 17 L8.5 12 L4 7 L10.5 8.5 Z" fill="#c9a96e"/></svg>
+      <span class="line"></span>
+    </div>
+    <p class="section-eyebrow">婚禮詳情</p>
+    <h2 class="section-title">Wedding Details</h2>
+
+    <div class="details-with-photo">
+      <div class="details-photo-side">
+        <img src="images/photo5.jpg" alt="新人婚紗照" loading="lazy" />
+      </div>
+      <div class="details-info-side">
+
+        <div class="detail-row">
+          <div class="detail-row-icon">📅</div>
+          <div class="detail-row-text">
+            <h4>日期</h4>
+            <p>2026年11月7日（星期六）</p>
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <div class="detail-row-icon">🕕</div>
+          <div class="detail-row-text">
+            <h4>時間</h4>
+            <p>18:00 ～ 21:00</p>
+            <p class="detail-row-sub">敬請準時蒞臨</p>
+          </div>
+        </div>
+
+        <div class="detail-row">
+          <div class="detail-row-icon">📍</div>
+          <div class="detail-row-text">
+            <h4>地點</h4>
+            <p>高雄福華大飯店・十樓彩晶宮</p>
+            <p class="detail-row-sub">七賢一路311號，新興區</p>
+            <a href="https://maps.google.com/?q=高雄福華大飯店" target="_blank">查看地圖 →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GALLERY ═══ -->
+  <section class="gallery-section">
+    <div class="divider-ornament">
+      <span class="line"></span>
+      <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2 L13.5 8.5 L20 7 L15.5 12 L20 17 L13.5 15.5 L12 22 L10.5 15.5 L4 17 L8.5 12 L4 7 L10.5 8.5 Z" fill="#c9a96e"/></svg>
+      <span class="line"></span>
+    </div>
+    <p class="section-eyebrow">我們的故事</p>
+    <h2 class="section-title">Our Moments</h2>
+
+    <div class="gallery-grid">
+      <!-- tall on left -->
+      <div class="gallery-item gallery-item--tall" onclick="openLightbox(0)">
+        <img src="images/photo4.jpg" alt="婚紗照" loading="lazy" />
+      </div>
+      <!-- top right -->
+      <div class="gallery-item" onclick="openLightbox(1)">
+        <img src="images/photo3.jpg" alt="婚紗照" loading="lazy" />
+      </div>
+      <!-- wide bottom right -->
+      <div class="gallery-item gallery-item--wide" onclick="openLightbox(2)">
+        <img src="images/photo2.jpg" alt="婚紗照" loading="lazy" style="object-position: center 35%;" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ QUOTE with photo bg ═══ -->
+  <section class="quote-section">
+    <div class="quote-photo-bg"></div>
+    <div class="quote-photo-overlay"></div>
+    <div class="quote-inner">
+      <blockquote>
+        <span class="quote-mark">"</span>
+        <p>你是我所有等待的意義，<br/>也是所有相遇中最美麗的那一個。</p>
+        <span class="quote-mark quote-mark--close">"</span>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ═══ RSVP ═══ -->
+  <section class="rsvp-section" id="rsvp">
+    <div class="divider-ornament">
+      <span class="line"></span>
+      <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2 L13.5 8.5 L20 7 L15.5 12 L20 17 L13.5 15.5 L12 22 L10.5 15.5 L4 17 L8.5 12 L4 7 L10.5 8.5 Z" fill="#c9a96e"/></svg>
+      <span class="line"></span>
+    </div>
+    <p class="section-eyebrow">敬覆邀請</p>
+    <h2 class="section-title">RSVP</h2>
+    <p class="rsvp-desc">請於 <strong>2026年10月15日</strong> 前填妥以下表單，<br/>以便我們為您妥善安排席位。</p>
+
+    <div class="form-card" id="formCard">
+      <div class="step-indicator">
+        <div class="step active" id="step-dot-1"></div>
+        <div class="step-line"></div>
+        <div class="step" id="step-dot-2"></div>
+        <div class="step-line"></div>
+        <div class="step" id="step-dot-3"></div>
+      </div>
+
+      <!-- Page 1 -->
+      <div class="form-page" id="page1">
+        <h3 class="form-page-title">基本資料</h3>
+        <div class="field-group">
+          <label>姓名 <span class="req">*</span></label>
+          <input type="text" id="f-name" placeholder="您的姓名" />
+        </div>
+        <div class="field-group">
+          <label>連絡電話 <span class="req">*</span></label>
+          <input type="tel" id="f-phone" placeholder="09XX-XXX-XXX" />
+        </div>
+        <div class="field-group">
+          <label>電子信箱</label>
+          <input type="email" id="f-email" placeholder="your@email.com" />
+        </div>
+        <div class="field-group">
+          <label>與新郎新娘的關係</label>
+          <input type="text" id="f-relation" placeholder="例如：新郎的朋友、同事…" />
+        </div>
+        <button class="form-btn" onclick="goPage(2)">繼續 →</button>
+      </div>
+
+      <!-- Page 2 -->
+      <div class="form-page hidden" id="page2">
+        <h3 class="form-page-title">出席確認</h3>
+        <div class="field-group">
+          <label>是否出席 <span class="req">*</span></label>
+          <div class="radio-group" style="display: flex; flex-direction: row;">
+            <label class="radio-label">
+              <input type="radio" name="attend" value="出席" onchange="toggleAttend(true)" />
+              <span class="radio-box">🌸 欣然出席</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="attend" value="不克出席" onchange="toggleAttend(false)" />
+              <span class="radio-box">🙏 深感抱歉，未能出席</span>
+            </label>
+          </div>
+        </div>
+        <div class="field-group" id="attendCount" style="display:none">
+          <label>出席人數 <span class="req">*</span></label>
+          <div class="number-input-row">
+            <button type="button" class="num-btn" onclick="changeCount(-1)">−</button>
+            <input type="number" id="f-count" value="1" min="1" max="10" readonly />
+            <button type="button" class="num-btn" onclick="changeCount(1)">+</button>
+          </div>
+          <p class="field-hint">含本人共幾位出席</p>
+        </div>
+        <div class="field-group">
+          <label>特別需求</label>
+          <div class="checkbox-group">
+            <label class="check-label"><input type="checkbox" id="baby-chair" /> 需要嬰兒椅</label>
+            <label class="check-label">
+              <input type="checkbox" id="other-need" onchange="toggleOtherInput(this)" /> 其他
+              <input type="text" id="other-need-text" placeholder="請說明…" disabled
+                style="margin-left:0.5rem;padding:0.25rem 0.6rem;border:1px solid rgba(201,169,110,0.4);background:var(--ivory);font-size:0.85rem;font-family:var(--ff-body);color:var(--ink);outline:none;width:auto;flex:1;opacity:0.4;transition:opacity 0.2s;" />
+            </label>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="form-btn form-btn--ghost" onclick="goPage(1)">← 返回</button>
+          <button class="form-btn" onclick="goPage(3)">繼續 →</button>
+        </div>
+      </div>
+
+      <!-- Page 3 -->
+      <div class="form-page hidden" id="page3">
+        <h3 class="form-page-title">留言給新人</h3>
+        <div class="field-group">
+          <label>留言</label>
+          <textarea id="f-message" rows="5" placeholder="寫下您對新人的祝福或任何想說的話…"></textarea>
+        </div>
+        <div class="recap" id="recap"></div>
+        <div class="btn-row">
+          <button class="form-btn form-btn--ghost" onclick="goPage(2)">← 返回</button>
+          <button class="form-btn" id="submitBtn" onclick="submitForm()">送出回覆 ✓</button>
+        </div>
+      </div>
+
+      <!-- Success -->
+      <div class="form-page hidden" id="pageSuccess">
+        <div class="success-content">
+          <div class="success-icon">🌸</div>
+          <h3>感謝您的回覆！</h3>
+          <p id="successMsg"></p>
+          <p class="success-sub">如有任何問題，歡迎聯繫我們。<br/>期待與您共享這美好時刻。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="site-footer">
+    <div class="footer-floral">
+      <svg viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="40" cy="40" rx="30" ry="12" fill="#a8c5a0" transform="rotate(-20,40,40)" opacity="0.5"/>
+        <ellipse cx="160" cy="40" rx="30" ry="12" fill="#a8c5a0" transform="rotate(20,160,40)" opacity="0.5"/>
+        <circle cx="100" cy="20" r="8" fill="#f0d6cc" opacity="0.6"/>
+        <circle cx="100" cy="20" r="4" fill="#c9a96e" opacity="0.5"/>
+      </svg>
+    </div>
+    <p class="footer-names">羅寶明 <span>&</span> 陳姿婷</p>
+    <p class="footer-date">2026 · 11 · 07</p>
+    <p class="footer-copy">With Love ♥</p>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    // Hero photo load animation
+    window.addEventListener('load', () => {
+      document.getElementById('heroBg').classList.add('loaded');
+    });
+
+    // Lightbox
+    const galleryPhotos = [
+      'images/photo4.jpg',
+      'images/photo3.jpg',
+      'images/photo2.jpg',
+    ];
+    let currentLightbox = 0;
+
+    function openLightbox(idx) {
+      currentLightbox = idx;
+      document.getElementById('lightboxImg').src = galleryPhotos[idx];
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function lightboxNav(dir) {
+      currentLightbox = (currentLightbox + dir + galleryPhotos.length) % galleryPhotos.length;
+      document.getElementById('lightboxImg').src = galleryPhotos[currentLightbox];
+    }
+    document.getElementById('lightbox').addEventListener('click', function(e) {
+      if (e.target === this) closeLightbox();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft')  lightboxNav(-1);
+      if (e.key === 'ArrowRight') lightboxNav(1);
+    });
+  </script>
+</body>
+</html>
