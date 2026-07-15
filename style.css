@@ -94,7 +94,7 @@ body {
 
 .eyebrow {
   font-family: var(--ff-body);
-  font-size: 0.75rem;
+  font-size: 0.92rem;
   letter-spacing: 0.35em;
   text-transform: uppercase;
   color: var(--gold);
@@ -128,7 +128,7 @@ body {
 
 .date-display {
   font-family: var(--ff-display);
-  font-size: clamp(1rem, 3vw, 1.5rem);
+  font-size: clamp(1.15rem, 3vw, 1.6rem);
   font-weight: 300;
   letter-spacing: 0.5em;
   color: var(--ink-lt);
@@ -137,7 +137,7 @@ body {
 }
 
 .tagline {
-  font-size: 0.92rem;
+  font-size: 1.05rem;
   letter-spacing: 0.15em;
   color: var(--ink-lt);
   margin-bottom: 2.5rem;
@@ -150,7 +150,7 @@ body {
   color: var(--gold);
   text-decoration: none;
   font-family: var(--ff-body);
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   letter-spacing: 0.25em;
   text-transform: uppercase;
   transition: all 0.3s;
@@ -183,7 +183,7 @@ body {
 }
 
 .section-eyebrow {
-  font-size: 0.72rem;
+  font-size: 0.88rem;
   letter-spacing: 0.4em;
   text-transform: uppercase;
   color: var(--gold);
@@ -253,12 +253,12 @@ body {
 }
 
 .detail-card p {
-  font-size: 0.9rem;
+  font-size: 1.05rem;
   color: var(--ink-lt);
 }
 
 .detail-sub {
-  font-size: 0.8rem !important;
+  font-size: 0.95rem !important;
   color: var(--gold) !important;
   margin-top: 0.25rem;
 }
@@ -266,7 +266,7 @@ body {
 .map-link {
   display: inline-block;
   margin-top: 0.8rem;
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   letter-spacing: 0.15em;
   color: var(--gold-lt);
   text-decoration: none;
@@ -279,7 +279,7 @@ body {
   margin: 0 auto;
   padding: 1.2rem 2rem;
   border: 1px solid rgba(201,169,110,0.25);
-  font-size: 0.85rem;
+  font-size: 1rem;
   color: var(--ink-lt);
   letter-spacing: 0.05em;
 }
@@ -335,7 +335,7 @@ blockquote p {
 }
 
 .rsvp-desc {
-  font-size: 0.9rem;
+  font-size: 1.05rem;
   color: var(--ink-lt);
   margin-bottom: 3rem;
   line-height: 1.9;
@@ -407,7 +407,7 @@ blockquote p {
 
 .field-group label {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.9rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ink-lt);
@@ -426,7 +426,7 @@ blockquote p {
   border: 1px solid rgba(201,169,110,0.3);
   background: var(--ivory);
   font-family: var(--ff-body);
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--ink);
   outline: none;
   transition: border-color 0.25s;
@@ -457,7 +457,7 @@ blockquote p {
   padding: 0.7rem 1.2rem;
   border: 1px solid rgba(201,169,110,0.3);
   background: var(--ivory);
-  font-size: 0.88rem;
+  font-size: 1rem;
   cursor: pointer;
   transition: all 0.25s;
   width: 100%;
@@ -496,13 +496,13 @@ blockquote p {
   font-family: var(--ff-display);
 }
 
-.field-hint { font-size: 0.72rem; color: var(--ink-lt); margin-top: 0.4rem; }
+.field-hint { font-size: 0.88rem; color: var(--ink-lt); margin-top: 0.4rem; }
 
 /* Checkbox group */
 .checkbox-group { display: flex; flex-direction: column; gap: 0.5rem; }
 .check-label {
   display: flex; align-items: center; gap: 0.6rem;
-  font-size: 0.87rem; cursor: pointer; color: var(--ink-lt);
+  font-size: 1rem; cursor: pointer; color: var(--ink-lt);
 }
 .check-label input[type="checkbox"] { accent-color: var(--gold); width: 15px; height: 15px; }
 
@@ -515,7 +515,7 @@ blockquote p {
   color: var(--ivory);
   border: 1px solid var(--green);
   font-family: var(--ff-body);
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   letter-spacing: 0.25em;
   text-transform: uppercase;
   cursor: pointer;
@@ -544,7 +544,7 @@ blockquote p {
   border-left: 3px solid var(--gold);
   padding: 1rem 1.2rem;
   margin-bottom: 0.5rem;
-  font-size: 0.82rem;
+  font-size: 0.97rem;
   color: var(--ink-lt);
   line-height: 1.8;
 }
@@ -560,8 +560,8 @@ blockquote p {
   color: var(--green);
   margin-bottom: 0.8rem;
 }
-.success-content p { font-size: 0.9rem; color: var(--ink-lt); margin-bottom: 0.5rem; }
-.success-sub { font-size: 0.82rem !important; }
+.success-content p { font-size: 1.05rem; color: var(--ink-lt); margin-bottom: 0.5rem; }
+.success-sub { font-size: 0.97rem !important; }
 
 /* ── Footer ── */
 .site-footer {
@@ -581,13 +581,13 @@ blockquote p {
 }
 .footer-names span { font-family: var(--ff-script); font-size: 2rem; color: var(--rose); }
 .footer-date {
-  font-size: 0.8rem;
+  font-size: 0.95rem;
   letter-spacing: 0.4em;
   color: rgba(250,247,242,0.5);
   margin: 0.6rem 0 1.5rem;
 }
 .footer-copy {
-  font-size: 0.78rem;
+  font-size: 0.92rem;
   color: var(--green-lt);
   letter-spacing: 0.2em;
 }
