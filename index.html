@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>寶明 & 姿婷 婚禮邀請</title>
+  <title>羅寶明 & 陳姿婷 婚禮邀請</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Noto+Serif+TC:wght@300;400&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
@@ -24,11 +24,18 @@
     .hero-photo {
       position: absolute;
       inset: 0;
-      background: url('images/photo1.png') center center / cover no-repeat;
+      overflow: hidden;
+    }
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
       transform: scale(1.04);
       transition: transform 8s ease;
+      display: block;
     }
-    .hero-photo.loaded { transform: scale(1); }
+    .hero-photo.loaded img { transform: scale(1); }
     .hero-overlay {
       position: absolute;
       inset: 0;
@@ -41,10 +48,12 @@
       );
     }
     .hero-content {
-      position: relative;
+      position: absolute;
+      bottom: 7rem;
+      left: 0; right: 0;
       z-index: 2;
       animation: fadeUp 1.2s ease both;
-      margin-top: 230px;
+      padding: 0 1.5rem;
     }
     .hero .eyebrow   { color: var(--gold-lt); }
     .hero .names     { color: #fff; text-shadow: 0 2px 20px rgba(0,0,0,0.25); }
@@ -186,18 +195,20 @@
       padding: 6rem 1.5rem 5rem;
       text-align: center;
     }
+    /* Gallery: 左直式大圖 + 右三格 + 底橫式全寬 */
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: auto auto;
-      gap: 10px;
-      max-width: 900px;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: 300px 300px;
+      gap: 8px;
+      max-width: 960px;
       margin: 3rem auto 0;
     }
     .gallery-item {
       overflow: hidden;
       cursor: pointer;
       position: relative;
+      background: #1a2620;
     }
     .gallery-item::after {
       content: '';
@@ -205,7 +216,7 @@
       background: rgba(44,62,53,0);
       transition: background 0.3s;
     }
-    .gallery-item:hover::after { background: rgba(44,62,53,0.12); }
+    .gallery-item:hover::after { background: rgba(44,62,53,0.15); }
     .gallery-item img {
       width: 100%; height: 100%;
       object-fit: cover;
@@ -214,22 +225,24 @@
     }
     .gallery-item:hover img { transform: scale(1.04); }
 
-    /* big item spans 2 rows */
-    .gallery-item--tall {
-      grid-row: span 2;
-    }
-    .gallery-item { height: 240px; }
-    .gallery-item--tall { height: 490px; }
-    .gallery-item--wide {
-      grid-column: span 2;
-      height: 240px;
-    }
+    /* 左側直式大圖：跨兩行 */
+    .g-main { grid-column: 1; grid-row: 1 / span 2; }
+    /* 右上左：直式 */
+    .g-r1   { grid-column: 2; grid-row: 1; }
+    /* 右上右：直式 */
+    .g-r2   { grid-column: 3; grid-row: 1; }
+    /* 右下：橫式跨兩欄 */
+    .g-r3   { grid-column: 2 / span 2; grid-row: 2; }
 
     @media (max-width: 640px) {
-      .gallery-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
-      .gallery-item { height: 160px; }
-      .gallery-item--tall { height: 326px; }
-      .gallery-item--wide { height: 160px; }
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 240px 200px 200px 160px;
+      }
+      .g-main { grid-column: 1 / span 2; grid-row: 1; }
+      .g-r1   { grid-column: 1; grid-row: 2; }
+      .g-r2   { grid-column: 2; grid-row: 2; }
+      .g-r3   { grid-column: 1 / span 2; grid-row: 3; }
     }
 
     /* Lightbox */
@@ -316,7 +329,7 @@
 
   <!-- ═══ HERO ═══ -->
   <section class="hero">
-    <div class="hero-photo" id="heroBg"></div>
+    <div class="hero-photo" id="heroBg"><img src="images/photo1.jpg" alt="羅寶明與陳姿婷" /></div>
     <div class="hero-overlay"></div>
 
     <!-- <div class="floral-top">
@@ -351,9 +364,9 @@
     <div class="hero-content" id="heroContent">
       <p class="eyebrow">We're Getting Married</p>
       <h1 class="names">
-        <span class="name-cn">寶明</span>
+        <span class="name-cn">羅寶明</span>
         <span class="ampersand">&</span>
-        <span class="name-cn">姿婷</span>
+        <span class="name-cn">陳姿婷</span>
       </h1>
       <p class="date-display">2026 · 11 · 7</p>
       <p class="tagline">誠摯邀請您，與我們共享這美好時刻</p>
@@ -424,17 +437,21 @@
     <h2 class="section-title">Our Moments</h2>
 
     <div class="gallery-grid">
-      <!-- tall on left -->
-      <div class="gallery-item gallery-item--tall" onclick="openLightbox(0)">
-        <img src="images/photo4.jpg" alt="婚紗照" loading="lazy" />
+      <!-- 左側直式大圖：對視喜杯 -->
+      <div class="gallery-item g-main" onclick="openLightbox(0)">
+        <img src="images/photo11.jpg" alt="婚紗照" loading="lazy" style="object-position: center 20%;" />
       </div>
-      <!-- top right -->
-      <div class="gallery-item" onclick="openLightbox(1)">
-        <img src="images/photo3.jpg" alt="婚紗照" loading="lazy" />
+      <!-- 右上左：兩人相擁 -->
+      <div class="gallery-item g-r1" onclick="openLightbox(1)">
+        <img src="images/photo9.jpg" alt="婚紗照" loading="lazy" style="object-position: center 12%;" />
       </div>
-      <!-- wide bottom right -->
-      <div class="gallery-item gallery-item--wide" onclick="openLightbox(2)">
-        <img src="images/photo2.jpg" alt="婚紗照" loading="lazy" style="object-position: center 35%;" />
+      <!-- 右上右：比手勢 -->
+      <div class="gallery-item g-r2" onclick="openLightbox(2)">
+        <img src="images/photo8.jpg" alt="婚紗照" loading="lazy" style="object-position: center 15%;" />
+      </div>
+      <!-- 右下：笑臉喜杯橫式 -->
+      <div class="gallery-item g-r3" onclick="openLightbox(3)">
+        <img src="images/photo10.jpg" alt="婚紗照" loading="lazy" style="object-position: center 25%;" />
       </div>
     </div>
   </section>
@@ -499,7 +516,7 @@
         <h3 class="form-page-title">出席確認</h3>
         <div class="field-group">
           <label>是否出席 <span class="req">*</span></label>
-          <div class="radio-group" style="display: flex; flex-direction: row;">
+          <div class="radio-group">
             <label class="radio-label">
               <input type="radio" name="attend" value="出席" onchange="toggleAttend(true)" />
               <span class="radio-box">🌸 欣然出席</span>
@@ -572,7 +589,7 @@
         <circle cx="100" cy="20" r="4" fill="#c9a96e" opacity="0.5"/>
       </svg>
     </div>
-    <p class="footer-names">寶明 <span>&</span> 姿婷</p>
+    <p class="footer-names">羅寶明 <span>&</span> 陳姿婷</p>
     <p class="footer-date">2026 · 11 · 07</p>
     <p class="footer-copy">With Love ♥</p>
   </footer>
@@ -586,9 +603,10 @@
 
     // Lightbox
     const galleryPhotos = [
-      'images/photo4.jpg',
-      'images/photo3.jpg',
-      'images/photo2.jpg',
+      'images/photo11.jpg',
+      'images/photo9.jpg',
+      'images/photo8.jpg',
+      'images/photo10.jpg',
     ];
     let currentLightbox = 0;
 
