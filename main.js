@@ -87,6 +87,14 @@ function validatePage(page) {
 function toggleAttend(isAttending) {
   attending = isAttending;
   document.getElementById('attendCount').style.display = isAttending ? 'block' : 'none';
+  document.getElementById('specialNeeds').style.display = isAttending ? 'block' : 'none';
+  if (!isAttending) {
+    document.getElementById('baby-chair').checked = false;
+    const otherCb = document.getElementById('other-need');
+    if (otherCb) otherCb.checked = false;
+    const otherText = document.getElementById('other-need-text');
+    if (otherText) { otherText.value = ''; otherText.disabled = true; otherText.style.opacity = '0.4'; }
+  }
 }
 
 function changeCount(delta) {
