@@ -100,7 +100,7 @@ function toggleAttend(isAttending) {
 function changeCount(delta) {
   const input = document.getElementById('f-count');
   const val = parseInt(input.value) + delta;
-  if (val >= 1 && val <= 10) input.value = val;
+  if (val >= 1 && val <= 5) input.value = val;
 }
 
 function buildRecap() {
